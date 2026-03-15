@@ -13,7 +13,7 @@ namespace BoneLib
     {
         private static readonly string embeddedAssemblyFileName = "ModAssembly.bytes.bundle"; // I believe it has to be named .bundle in order to be downloaded from mod.io
         
-        public static void OnPalletLoaded(Pallet pallet)
+        internal static void OnPalletLoaded(Pallet pallet)
         {
             if (!AssetWarehouse.Instance.TryGetPalletManifest(pallet.Barcode, out var manifest)) return; // Pallet has no manifest, cant find folder path
             
