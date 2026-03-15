@@ -13,6 +13,31 @@ namespace BoneLib
     {
         private static readonly string embeddedAssemblyFileName = "ModAssembly.bytes.bundle"; // I believe it has to be named .bundle in order to be downloaded from mod.io
         
+        private static Func<Pallet, bool> shouldLoadEmbeddedModsRule;
+
+        /// <summary>
+        /// Register any safety measures to not load assemblies from pallets in certain cases. Example: Disable in fusion servers to prevent autodownloading/hackers
+        /// </summary>
+        public static void RegisterLoadRule(Func<Pallet, bool> loadRule)
+        {
+            shouldLoadEmbeddedModsRule += loadRule;
+        }
+
+        public static void UnregisterLoadRule(Func<Pallet, bool> loadRule)
+        {
+            shouldLoadEmbeddedModsRule -= loadRule;
+        }
+
+        private static bool IsLoadingAllowed(Pallet pallet)
+        {
+            foreach(Func<Pallet, bool> rule in shouldLoadEmbeddedModsRule.GetInvocationList())
+            {
+                if(!rule(pallet))
+                    return false;
+            }
+            return true;
+        }
+
         internal static void OnPalletLoaded(Pallet pallet)
         {
             if (!AssetWarehouse.Instance.TryGetPalletManifest(pallet.Barcode, out var manifest)) return; // Pallet has no manifest, cant find folder path
@@ -21,8 +46,11 @@ namespace BoneLib
 
             if(File.Exists(modAssemblyPath))
             {
-                byte[] assemblyBytes = File.ReadAllBytes(modAssemblyPath);
-                LoadAssemblyFromMod(assemblyBytes, pallet.Title);
+                if(IsLoadingAllowed(pallet))
+                {
+                    byte[] assemblyBytes = File.ReadAllBytes(modAssemblyPath);
+                    LoadAssemblyFromMod(assemblyBytes, pallet.Title);
+                }
             }
         }
 
