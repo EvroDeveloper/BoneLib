@@ -30,6 +30,7 @@ namespace BoneLib
         // Marrow
         public static event Action OnMarrowGameStarted;
         public static event Action OnWarehouseReady;
+        public static event Action<Pallet> OnPalletLoaded;
 
         /// <summary>
         /// Called at the start of a loading screen.
@@ -81,6 +82,8 @@ namespace BoneLib
         {
             MarrowGame.RegisterOnReadyAction(new Action(() => SafeActions.InvokeActionSafe(OnMarrowGameStarted)));
             AssetWarehouse.OnReady(new Action(() => SafeActions.InvokeActionSafe(OnWarehouseReady)));
+
+            CreateHook(typeof(AssetWarehouse).GetMethod(nameof(AssetWarehouse.AddPallet), AccessTools.all), typeof(Hooking).GetMethod(nameof(OnPalletAdded), AccessTools.all));
 
             CreateHook(typeof(RigManager).GetMethod(nameof(RigManager.SwitchAvatar), AccessTools.all), typeof(Hooking).GetMethod(nameof(OnAvatarSwitchPrefix), AccessTools.all), true);
             CreateHook(typeof(RigManager).GetMethod(nameof(RigManager.SwitchAvatar), AccessTools.all), typeof(Hooking).GetMethod(nameof(OnAvatarSwitchPostfix), AccessTools.all));
@@ -144,6 +147,11 @@ namespace BoneLib
             harmony.Patch(original, prefix: prefix, postfix: postfix);
 
             ModConsole.Msg($"New {(isPrefix ? "PREFIX" : "POSTFIX")} on {original.DeclaringType.Name}.{original.Name} to {hook.DeclaringType.Name}.{hook.Name}", LoggingMode.DEBUG);
+        }
+
+        private static void OnPalletAdded(Pallet pallet)
+        {
+            SafeActions.InvokeActionSafe(OnPalletLoaded, pallet);
         }
 
         // private static void OnRigManagerAwake(RigManager __instance)

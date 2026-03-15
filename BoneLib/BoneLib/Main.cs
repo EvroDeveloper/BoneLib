@@ -4,6 +4,7 @@ using BoneLib.Notifications;
 using BoneLib.RandomShit;
 using Il2CppInterop.Runtime.Injection;
 using Il2CppSLZ.Marrow.Audio;
+using Il2CppSLZ.Marrow.Warehouse;
 using MelonLoader;
 
 namespace BoneLib
@@ -37,6 +38,7 @@ namespace BoneLib
 
             Hooking.OnLevelLoaded += OnLevelLoaded;
             Hooking.OnUIRigCreated += OnUIRigCreated;
+            Hooking.OnPalletLoaded += OnPalletLoaded;
 
             ClassInjector.RegisterTypeInIl2Cpp<PopupBox>();
 
@@ -64,6 +66,10 @@ namespace BoneLib
         {
             MenuBootstrap.InitializeReferences();
             Audio.Initialize();
+        }
+
+        private void OnPalletLoaded(Pallet pallet)
+        {
         }
     }
 }
