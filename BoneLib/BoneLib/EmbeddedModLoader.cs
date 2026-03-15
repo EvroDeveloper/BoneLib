@@ -23,6 +23,9 @@ namespace BoneLib
             shouldLoadEmbeddedModsRule += loadRule;
         }
 
+        /// <summary>
+        /// Unregisters a Load Rule
+        /// </summary>
         public static void UnregisterLoadRule(Func<Pallet, bool> loadRule)
         {
             shouldLoadEmbeddedModsRule -= loadRule;
