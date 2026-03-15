@@ -55,11 +55,30 @@ namespace BoneLib
             }
 
             Notifier.OnUpdate();
+
+            EmbeddedModController.OnUpdate();
+        }
+
+        public override void OnLateUpdate()
+        {
+            EmbeddedModController.OnLateUpdate();
+        }
+
+        public override void OnFixedUpdate()
+        {
+            EmbeddedModController.OnFixedUpdate();
+        }
+
+        public override void OnApplicationQuit()
+        {
+            EmbeddedModController.OnApplicationQuit();
         }
 
         private void OnLevelLoaded(LevelInfo info)
         {
             PopupBoxManager.CreateBaseAd();
+
+            EmbeddedModController.OnLevelLoaded(info); // Dunno if this should be put here or if it should be added to the hook
         }
 
         private void OnUIRigCreated()
@@ -70,6 +89,7 @@ namespace BoneLib
 
         private void OnPalletLoaded(Pallet pallet)
         {
+            EmbeddedModLoader.OnPalletLoaded(pallet);
         }
     }
 }
