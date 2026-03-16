@@ -2,6 +2,7 @@ using BoneLib.BoneMenu;
 using BoneLib.MonoBehaviours;
 using BoneLib.Notifications;
 using BoneLib.RandomShit;
+using BoneLib.EmbeddedMods;
 using Il2CppInterop.Runtime.Injection;
 using Il2CppSLZ.Marrow.Audio;
 using Il2CppSLZ.Marrow.Warehouse;

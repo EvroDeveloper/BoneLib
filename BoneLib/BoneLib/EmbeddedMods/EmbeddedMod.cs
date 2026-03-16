@@ -1,4 +1,4 @@
-namespace BoneLib
+namespace BoneLib.EmbeddedMods
 {
     public abstract class EmbeddedMod
     {
