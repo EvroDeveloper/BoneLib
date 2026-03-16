@@ -1,4 +1,5 @@
-﻿using MelonLoader;
+﻿using System.Collections.Generic;
+using MelonLoader;
 
 namespace BoneLib
 {
@@ -8,11 +9,13 @@ namespace BoneLib
 
         public static ModPref<LoggingMode> loggingMode;
         public static ModPref<bool> skipIntro;
+        public static ModPref<List<int>> approvedAssemblies;
 
         public static void Setup()
         {
             skipIntro = new ModPref<bool>(category, "SkipIntro", false);
             loggingMode = new ModPref<LoggingMode>(category, "LoggingMode", LoggingMode.NORMAL);
+            approvedAssemblies = new ModPref<List<int>>(category, "ApprovedAssemblies", new List<int>());
 
             category.SaveToFile(false);
             ModConsole.Msg("Finished preferences setup", LoggingMode.DEBUG);

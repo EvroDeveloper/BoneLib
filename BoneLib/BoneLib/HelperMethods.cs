@@ -48,6 +48,20 @@ namespace BoneLib
         }
 
         /// <summary>
+        /// Spawns a crate from barcode.
+        /// </summary>
+        /// <param name="barcode">The barcode of the crate</param>
+        /// <param name="position">The position to spawn the crate at</param>
+        /// <param name="rotation">The rotation of the spawned object</param>
+        /// <param name="ignorePolicy">Ignore spawn policy or not</param>
+        /// <param name="spawnAction">Code to run once the spawnable is placed</param>
+        public static void SpawnCrate(Barcode barcode, Vector3 position, Quaternion rotation = default, Vector3 scale = default, bool ignorePolicy = false, Action<GameObject> spawnAction = null, Action<GameObject> despawnAction = null)
+        {
+            SpawnableCrateReference crateReference = new SpawnableCrateReference(barcode);
+            SpawnCrate(crateReference, position, rotation, scale, ignorePolicy, spawnAction, despawnAction);
+        }
+
+        /// <summary>
         /// Spawns a crate from a crate reference.
         /// </summary>
         /// <param name="crateReference">The crate reference to spawn</param>
