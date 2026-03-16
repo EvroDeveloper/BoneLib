@@ -27,9 +27,11 @@ namespace BoneLib.BoneMenu
         private static int heavyAmmoValue = 100;
         private static string textValue = "";
 
+        internal static Page mainPage;
+
         public static void CreateDefaultElements()
         {
-            Page mainPage = Page.Root.CreatePage("BoneLib", Color.white);
+            mainPage = Page.Root.CreatePage("BoneLib", Color.white);
 
             Page ammoPage = mainPage.CreatePage("Ammo Settings", Color.yellow);
             Page itemSpawningPage = mainPage.CreatePage("Item Spawning", Color.white);

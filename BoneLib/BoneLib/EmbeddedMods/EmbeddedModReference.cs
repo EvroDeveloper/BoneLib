@@ -11,9 +11,8 @@ namespace BoneLib.EmbeddedMods
         internal byte[] AssemblyBytes { get; private set; }
 
         private Assembly _loadedAssembly;
-
         internal EmbeddedMod EmbeddedMod { get; private set; }
-
+        
         internal EmbeddedModReference(string Name, byte[] ModAssembly)
         {
             this.Name = Name;
@@ -23,7 +22,7 @@ namespace BoneLib.EmbeddedMods
         /// <summary>
         /// Loads the assembly and registers it's EmbeddedMod and MonoBehaviours
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The loaded assembly</returns>
         internal Assembly LoadAssembly()
         {
             if(_loadedAssembly != null) return _loadedAssembly;
