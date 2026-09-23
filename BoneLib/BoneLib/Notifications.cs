@@ -203,9 +203,9 @@ namespace BoneLib.Notifications
 
                 float holdTime = notification.PopupLength;
 
-                AudioClip incomingSfx = notification.CustomSFX;
+                AudioClip audioClip = notification.CustomSFX;
 
-                headTitles.CUSTOMDISPLAY(incomingTitle, incomingSubTitle, incomingSprite, holdTime, incomingSfx);
+                headTitles.CUSTOMDISPLAY(incomingTitle, incomingSubTitle, incomingSprite, holdTime, audioClip);
                 headTitles.sr_element.sprite = incomingSprite;
             }
         }
