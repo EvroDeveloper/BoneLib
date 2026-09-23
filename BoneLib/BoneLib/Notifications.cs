@@ -142,6 +142,11 @@ namespace BoneLib.Notifications
         /// The customIcon to use. Only used if <see cref="Type"/> is <see cref="NotificationType.CustomIcon"/>.
         /// </summary>
         public Texture2D CustomIcon = null;
+
+        /// <summary>
+        /// The Custom SFX to play with the notification. Will play a default notification sound if null.
+        /// </summary>
+        public AudioClip CustomSFX = null;
     }
 
     public static class Notifier
@@ -198,7 +203,9 @@ namespace BoneLib.Notifications
 
                 float holdTime = notification.PopupLength;
 
-                headTitles.CUSTOMDISPLAY(incomingTitle, incomingSubTitle, incomingSprite, holdTime);
+                AudioClip incomingSfx = notification.CustomSFX;
+
+                headTitles.CUSTOMDISPLAY(incomingTitle, incomingSubTitle, incomingSprite, holdTime, incomingSfx);
                 headTitles.sr_element.sprite = incomingSprite;
             }
         }
